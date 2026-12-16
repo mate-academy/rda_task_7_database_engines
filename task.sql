@@ -18,10 +18,10 @@ CREATE TABLE ProductDescription (
     Description VARCHAR(100),
     ProductID INT,
     CountryID INT
-) ENGINE=InnoDB;
+) ENGINE=MyISAM;
 
 CREATE TABLE Logs (
-    ID INT AUTO_INCREMENT PRIMARY KEY,
+    ID INT PRIMARY KEY,
     Timestamp DATETIME,
     Message VARCHAR(100)
 ) ENGINE=BLACKHOLE;
