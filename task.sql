@@ -1,4 +1,5 @@
-CREATE DATABASE ShopDB;
+
+CREATE DATABASE IF NOT EXISTS ShopDB;
 
 USE ShopDB;
 
@@ -16,7 +17,7 @@ CREATE TABLE GeoIPCache (
     CountryID INT
 ) ENGINE=MEMORY;
 
--- MyISAM: read-heavy table with persistent data
+-- MyISAM: persistent storage, optimized for read-heavy workloads
 CREATE TABLE ProductDescription (
     ID INT,
     Description TEXT,
@@ -31,9 +32,9 @@ CREATE TABLE Logs (
     Message TEXT
 ) ENGINE=BLACKHOLE;
 
--- CSV: supports CSV file import and export
+-- CSV: supports CSV import/export; does not support NULL values
 CREATE TABLE ProductReporting (
-    `Date` DATE,
-    ProductName VARCHAR(50),
-    Orders INT
+    `Date` DATE NOT NULL,
+    ProductName VARCHAR(50) NOT NULL,
+    Orders INT NOT NULL
 ) ENGINE=CSV;
