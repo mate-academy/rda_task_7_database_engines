@@ -1,37 +1,39 @@
-CREATE DATABASE ShopDB; 
-USE ShopDB; 
+CREATE DATABASE ShopDB;
 
--- Create a table to store countries 
+USE ShopDB;
+
+-- InnoDB: transactional storage engine
 CREATE TABLE Countries (
     ID INT,
     Name VARCHAR(50),
     PRIMARY KEY (ID)
 ) ENGINE=InnoDB;
--- GeoIPCache
+
+-- MEMORY: fast in-memory cache; data can be lost after restart
 CREATE TABLE GeoIPCache (
     ID INT,
     IPRange VARCHAR(50),
     CountryID INT
 ) ENGINE=MEMORY;
 
--- ProductDescription
+-- MyISAM: read-heavy table with persistent data
 CREATE TABLE ProductDescription (
     ID INT,
-    CountryID INT,
+    Description TEXT,
     ProductID INT,
-    Description TEXT
+    CountryID INT
 ) ENGINE=MyISAM;
 
--- Logs
+-- BLACKHOLE: accepts data but does not store it
 CREATE TABLE Logs (
     ID INT,
-    Time DATETIME,
-    LogRecord TEXT
+    `Timestamp` DATETIME,
+    Message TEXT
 ) ENGINE=BLACKHOLE;
 
--- ProductReporting
+-- CSV: supports CSV file import and export
 CREATE TABLE ProductReporting (
-    Date DATE NOT NULL,
-    ProductName VARCHAR(50) NOT NULL,
-    Orders INT NOT NULL
+    `Date` DATE,
+    ProductName VARCHAR(50),
+    Orders INT
 ) ENGINE=CSV;
